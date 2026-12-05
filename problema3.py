@@ -5,7 +5,7 @@ inventario = [
     [103, "Borradores", 20, 25],
     [104, "Reglas", 12, 35],
     [105, "Compases", 30, 20],
-    # >>> ZONA 1: agregar nuevo articulo nuevo
+    [106,"marcadores",6,7]
 ]
 
 # Función: calcula la cantidad exacta a pedir de un artículo
@@ -15,12 +15,10 @@ def calcular_cantidad_a_pedir(stock_actual, stock_minimo):
     else:
         return 0
 
-# >>> ZONA 2: aquí definir funcion nueva
-
-
+totalAReabastecer = 0
 # Ciclo: recorre cada artículo, calcula y muestra el resultado
 print("=== REPORTE DE REABASTECIMIENTO ===")
-total_a_reabastecer = 0
+
 
 for fila in inventario:
     nombre = fila[1]
@@ -28,12 +26,7 @@ for fila in inventario:
     minimo = fila[3]
     cantidad = calcular_cantidad_a_pedir(actual, minimo)
     print("Artículo:", nombre, "| Cantidad a pedir:", cantidad)
-    if cantidad > 0:
-        total_a_reabastecer = total_a_reabastecer + 1
-    
-
-
-# >>> ZONA 3: aquí
-
-# Resumen final
-print("Artículos que requieren reabastecimiento:", total_a_reabastecer)
+    if cantidad >0:
+        totalAReabastecer = totalAReabastecer + 1
+        
+print(f"la cantidad de articulos a reabastecer son: {totalAReabastecer}")
